@@ -1,0 +1,29 @@
+[package]
+name = "hmmlogo-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Logos for HMMER3 profile HMMs as JSON, PNG or SVG, from plain or hmmpack-compressed models"
+repository = "https://github.com/Dfam-consortium/hmmlogo-rs"
+license = "BSD-3-Clause"
+readme = "README.md"
+keywords = ["bioinformatics", "hmmer", "hmm", "logo", "dfam"]
+categories = ["science", "command-line-utilities"]
+
+[lib]
+name = "hmmlogo"
+path = "src/lib.rs"
+
+[[bin]]
+name = "hmmlogo-rs"
+path = "src/main.rs"
+
+[dependencies]
+hmmpack = { git = "https://github.com/Dfam-consortium/hmmpack.git" }
+png = "0.17"
+tiny-skia = { version = "0.11", default-features = false, features = ["std", "simd"] }
+ttf-parser = { version = "0.25", default-features = false, features = ["std"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
