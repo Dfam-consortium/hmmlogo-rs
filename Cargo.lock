@@ -109,7 +109,7 @@ dependencies = [
 [[package]]
 name = "hmmpack"
 version = "0.1.0"
-source = "git+https://github.com/Dfam-consortium/hmmpack.git#fe76b6f89e26b6133e8ef82af6e0882492f3c995"
+source = "git+https://github.com/Dfam-consortium/hmmpack.git#ebd841c08698bba57aa0035fc3cfdae67b3cda4c"
 dependencies = [
  "liblzma",
 ]

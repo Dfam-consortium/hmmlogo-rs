@@ -71,3 +71,23 @@ fn model_without_alignment_map_is_rejected() {
     assert!(Logo::from_bytes(no_map.as_bytes(), Method::InfoContentAll).is_err());
     assert!(Logo::from_bytes(b"not a model", Method::InfoContentAll).is_err());
 }
+
+#[test]
+fn older_file_formats_give_the_same_logo() {
+    // The same model written by `hmmconvert --outfmt 3/b, 3/d, 3/e`. Formats before 3/e
+    // have no CONS column (3 annotation fields), 3/e has 4, 3/f has 5.
+    let (_, text, ..) = CASES[0];
+    let older: [(&str, &[u8]); 3] = [
+        ("3/b", include_bytes!("data/dfam_danio.3b.hmm")),
+        ("3/d", include_bytes!("data/dfam_danio.3d.hmm")),
+        ("3/e", include_bytes!("data/dfam_danio.3e.hmm")),
+    ];
+    for method in [Method::InfoContentAll, Method::InfoContentAbove, Method::Score] {
+        let want = Logo::from_bytes(text, method).unwrap().to_json();
+        for (fmt, old) in older {
+            assert_eq!(Logo::from_bytes(old, method).unwrap().to_json(), want, "{fmt} {method:?}");
+            let blob = hmmpack::encode(old).unwrap();
+            assert_eq!(Logo::from_bytes(&blob, method).unwrap().to_json(), want, "{fmt} packed {method:?}");
+        }
+    }
+}

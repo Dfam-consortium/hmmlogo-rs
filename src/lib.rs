@@ -192,9 +192,10 @@ impl Logo {
         // Annotation columns after the match emissions depend on the file format version.
         let format = model.header.first().and_then(|l| l.strip_prefix(b"HMMER3/")).and_then(|l| l.first().copied());
         let (nfields, mm_col) = match format {
+            // MAP, CONS, RF, MM, CS; CONS arrived in 3/e and MM in 3/f (HMMER p7_hmmfile.c).
             Some(b'f') => (5, Some(3)),
-            Some(b'c' | b'd' | b'e') => (4, None),
-            Some(b'a' | b'b') => (3, None),
+            Some(b'e') => (4, None),
+            Some(b'a'..=b'd') => (3, None),
             _ => return unsupported("unsupported HMMER3 file format version"),
         };
         if model.ann.iter().any(|a| a.len() != nfields) {
