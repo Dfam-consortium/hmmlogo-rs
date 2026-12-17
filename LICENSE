@@ -1,6 +1,6 @@
 BSD 3-Clause License
 
-Copyright (c) 2026, the hmmlogo-rs authors.
+Copyright (c) 2026, Dfam consortium.
 
 The logo calculations are ported from HMMER (hmmlogo.c, p7_hmm.c, hmmer.c):
 Copyright (C) 1992-2020 Sean R. Eddy
