@@ -109,7 +109,8 @@ dependencies = [
 [[package]]
 name = "hmmpack"
 version = "0.1.0"
-source = "git+https://github.com/Dfam-consortium/hmmpack.git#ebd841c08698bba57aa0035fc3cfdae67b3cda4c"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "745cad7cd2fb9b2dec9b16045ccf63feefa93276be12af117e612a242f5723f9"
 dependencies = [
  "liblzma",
 ]

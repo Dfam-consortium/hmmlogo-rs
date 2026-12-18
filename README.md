@@ -2,7 +2,7 @@
 
 Logos for HMMER3 profile HMMs: the JSON read by Skylign and Dfam's logo viewer, and the
 logo itself as PNG or SVG. The input can be a plain HMMER3 file or a model compressed
-with [hmmpack](https://github.com/Dfam-consortium/hmmpack); both give identical output.
+with [hmmpack](https://crates.io/crates/hmmpack); both give identical output.
 
 This is a Rust replacement for [HMM_Logos](https://github.com/Dfam-consortium/HMM_Logos)
 (Jody Clements' Bio::HMM::Logo wrapped around HMMER). It is a single static program and
@@ -11,7 +11,7 @@ needs no HMMER, Perl, Imager or FreeType; the fonts are built in.
 ## Usage
 
 ```sh
-cargo build --release
+cargo install hmmlogo-rs            # or, from a clone: cargo build --release
 
 hmmlogo-rs json model.hmm  LOGO.json     # plain HMMER3 text
 hmmlogo-rs json model.hmmz LOGO.json     # hmmpack blob
