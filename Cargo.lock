@@ -98,7 +98,7 @@ dependencies = [
 
 [[package]]
 name = "hmmlogo-rs"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "hmmpack",
  "png",
@@ -108,9 +108,9 @@ dependencies = [
 
 [[package]]
 name = "hmmpack"
-version = "0.1.0"
+version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "745cad7cd2fb9b2dec9b16045ccf63feefa93276be12af117e612a242f5723f9"
+checksum = "a5f8dfe2ef218dd42b4f4fc6121ebdb184828c3056e0956faf45aa98360f7e00"
 dependencies = [
  "liblzma",
 ]

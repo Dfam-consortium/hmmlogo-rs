@@ -1,6 +1,6 @@
 [package]
 name = "hmmlogo-rs"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.85"
 description = "Logos for HMMER3 profile HMMs as JSON, PNG or SVG, from plain or hmmpack-compressed models"
@@ -19,7 +19,7 @@ name = "hmmlogo-rs"
 path = "src/main.rs"
 
 [dependencies]
-hmmpack = "0.1"
+hmmpack = "0.1.1"
 png = "0.17"
 tiny-skia = { version = "0.11", default-features = false, features = ["std", "simd"] }
 ttf-parser = { version = "0.25", default-features = false, features = ["std"] }
